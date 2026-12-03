@@ -158,11 +158,15 @@ Los proyectos se editan en **`_data/proyectos.yml`**. Aparecen en la página **P
 
 ## Cómo correr el sitio en local
 
+1. Instalar [Ruby](https://www.ruby-lang.org/en/) y [Bundler](https://bundler.io/) en tu sistema.
+
+2. correr este comando en el emulador de terminal
 ```bash
 cd bandatos.github.io
 bundle install
 bundle exec jekyll serve
 ```
+
 
 Abre `http://localhost:4000`. Si cambias `_config.yml`, reinicia el servidor.
 
