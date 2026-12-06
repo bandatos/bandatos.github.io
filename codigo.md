@@ -1,4 +1,8 @@
-# Código de convivencia de #Bandatos
+---
+layout: page
+title: "🛡️ Código de convivencia de #Bandatos"
+permalink: /codigo/
+---
 Estado: aprobado el 18 de noviembre de 2026 por consenso grupal y votación en línea.
 
 Adaptado del [Código de conducta de SocialTIC.](https://socialtic.org/codigo/)
@@ -30,7 +34,7 @@ Bandatos es una comunidad de trabajo colaborativo. Queremos espacios libres de v
 - Las acciones de autodefensa y el poner límites de forma clara no constituyen una falta a este código.
 
 ## Qué hacer si algo pasa
-- Ver el [Protocolo de resolución de disputas de Bandatos](https://drive.google.com/open?id=1Sqk5cPvcsyFL_69hiiPmUHRVNwZt94FdWxjOEsIhDfc) (documento hermano de este código, también provisional).
+- Ver el [Protocolo de resolución de disputas de Bandatos](/resolucion/) (documento hermano de este código).
 
 ## Nota sobre el estado de este documento
 Este código está vigente.
