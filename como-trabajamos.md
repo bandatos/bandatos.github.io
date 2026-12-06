@@ -42,4 +42,4 @@ Trimestrales (Metabandatos — el proyecto de gobernanza de la comunidad): qué 
 
 ## 🛡️ Convivencia
 
-Bandatos cuenta con un [código de convivencia](https://docs.google.com/document/d/1dLQD0SgRNPA29JDrdhMAkc2BZdpv-AF1RctxjCmQF5A/edit) y un [protocolo de resolución de disputas](https://docs.google.com/document/d/1Sqk5cPvcsyFL_69hiiPmUHRVNwZt94FdWxjOEsIhDfc/edit), adaptados de SocialTIC y aprobados el 18 de noviembre de 2026 por consenso grupal y votación en línea.
+Bandatos cuenta con un [código de convivencia](/codigo/) y un [protocolo de resolución de disputas](/resolucion/), adaptados de SocialTIC y aprobados el 18 de noviembre de 2026 por consenso grupal y votación en línea.

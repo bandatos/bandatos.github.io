@@ -27,21 +27,7 @@
           {% endfor %}
         </div>
       </nav>
-      <script>
-        (function () {
-          var nav = document.querySelector('.site-nav');
-          var boton = nav.querySelector('.nav-toggle');
-          nav.classList.add('nav-js');
-          boton.addEventListener('click', function () {
-            var abierto = boton.getAttribute('aria-expanded') !== 'true';
-            boton.setAttribute('aria-expanded', abierto);
-            nav.classList.toggle('nav-abierto', abierto);
-          });
-          document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && nav.classList.contains('nav-abierto')) { boton.click(); boton.focus(); }
-          });
-        })();
-      </script>
+      <script src="{{ '/assets/js/menu.js' | relative_url }}"></script>
     {% endif %}
   </div>
 </header>
