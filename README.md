@@ -9,6 +9,7 @@ Sitio de la comunidad mexicana de daterxs **Bandatos**, hecho con [Jekyll](https
 - **Participar:** Cómo sumarse, lugar y horario (Nativo Condesa, dirección y enlace a Google Maps).
 - **Proyectos:** Listado de proyectos activos y “en la mesa”, con emoji y enlaces a repo/demo.
 - **Cómo trabajamos:** Horario, reglas, documento de proyecto, retrospectivas.
+- **Código de convivencia** (`/codigo/`) y **Protocolo de resolución de disputas** (`/resolucion/`): páginas propias, enlazadas desde el footer, Participar y Cómo trabajamos.
 
 ## Estructura del proyecto
 
@@ -26,7 +27,13 @@ bandatos.github.io/
 │   └── instagram-feed.html # Feed de Instagram (solo si hay API URL en config)
 ├── assets/
 │   ├── css/custom.css    # Estilos Bandatos (colores, footer, proyectos, home, responsive)
+│   ├── js/               # menu.js y proxima.js (AGPL-3.0, sin JS en línea propio)
 │   └── images/           # Logo y otras imágenes
+├── flake.nix             # Entorno de desarrollo para Nix/NixOS
+├── codigo.md             # Código de convivencia (/codigo/)
+├── resolucion.md         # Protocolo de resolución de disputas (/resolucion/)
+├── LICENSE               # AGPL-3.0
+├── javascript.md         # Licencias de JavaScript para LibreJS (/javascript/)
 ├── index.markdown        # Home unificada con “Sobre Bandatos”
 ├── convocatorias.md
 ├── participar.md
@@ -158,17 +165,65 @@ Los proyectos se editan en **`_data/proyectos.yml`**. Aparecen en la página **P
 
 ## Cómo correr el sitio en local
 
+### Con Ruby y Bundler instalados
+
 1. Instalar [Ruby](https://www.ruby-lang.org/en/) y [Bundler](https://bundler.io/) en tu sistema.
 
-2. correr este comando en el emulador de terminal
+2. Correr en la terminal:
+
 ```bash
 cd bandatos.github.io
 bundle install
 bundle exec jekyll serve
 ```
 
-
 Abre `http://localhost:4000`. Si cambias `_config.yml`, reinicia el servidor.
+
+### En NixOS (o con Nix en cualquier sistema)
+
+Dos opciones. Ambas instalan las gemas dentro del proyecto, en `vendor/bundle` (ya ignorado por git), y probadas con el `Gemfile.lock` del repositorio.
+
+**Opción A: flake (recomendada, versiones fijas con `flake.lock`).** Requiere flakes activados (`experimental-features = nix-command flakes`).
+
+```bash
+nix develop
+```
+
+Ya dentro del shell:
+
+```bash
+bundle install
+bundle exec jekyll serve
+```
+
+O en un solo comando: `nix develop -c sh -c 'bundle install && bundle exec jekyll serve'`.
+
+**Opción B: `nix-shell`, sin flakes.** Usa el `nixpkgs` de tu canal.
+
+```bash
+nix-shell -p ruby bundler
+```
+
+Dentro del shell:
+
+```bash
+export BUNDLE_PATH="$PWD/vendor/bundle"
+bundle install
+bundle exec jekyll serve
+```
+
+Notas:
+
+- El paquete se llama `bundler` (no `bundles`).
+- Las gemas con extensiones nativas (por ejemplo `bigdecimal`) se compilan contra la versión exacta de Ruby. Si cambias de opción A a B (o actualizas Nix/nixpkgs) y ves `linked to incompatible ... libruby`, borra `vendor/bundle` y repite `bundle install`.
+- Se ven avisos `already initialized constant Gem::Platform::...` si tienes un `bundler` instalado en tu `~/.local/share/gem`; son inofensivos.
+
+## JavaScript
+
+- Todo el JavaScript propio vive en `assets/js/` (archivos externos, sin `<script>` en línea; no hay `eval` ni `innerHTML`), en modo estricto (`'use strict'`) y dentro de una función anónima para no crear globales. Facilita además una futura Content-Security-Policy.
+- Cada archivo lleva el aviso `@license magnet:... AGPL-3.0` / `@license-end` que reconoce [LibreJS](https://www.gnu.org/software/librejs/). La página `/javascript/` (`javascript.md`, enlazada desde `<head>` con `rel="jslicense"`) lista cada script con su licencia (Web Labels). **Al añadir un `.js`, ponle el mismo encabezado y una fila en `javascript.md`.**
+- El feed de Instagram (opcional) carga un módulo de unpkg fijado a una versión (`@0.0.3`), no a `@latest`.
+- El sitio no carga JavaScript de terceros salvo el feed de Instagram opcional (desactivado por defecto). Se quitó Google Tag Manager: no hay analítica ni rastreadores.
 
 ## Despliegue en GitHub Pages
 
@@ -189,3 +244,9 @@ El repositorio `bandatos.github.io` se puede publicar como GitHub Pages (rama po
 - Próxima sesión en home sin dirección (solo título, fecha y horario).
 - Proyectos activos en home como tarjetas en grid 2×2, sin Metabandatos.
 - Feed de Instagram opcional vía NoCodeAPI; sección solo visible si `instagram_feed_api_url` está configurado.
+- Código de convivencia y protocolo de resolución de disputas como páginas del sitio (`/codigo/`, `/resolucion/`), sustituyen a los Google Docs/Drive; el protocolo también se enlaza en el footer.
+- Participar: la dirección de Nativo ofrece Google Maps, OpenStreetMap y Apple Maps, con enlaces sin parámetros de rastreo.
+- JavaScript propio en archivos externos (`assets/js/`), en modo estricto, con avisos de licencia AGPL-3.0 para LibreJS y página `/javascript/`.
+- Google Tag Manager eliminado (sin analítica ni scripts de terceros por defecto); módulo de Instagram fijado a `@0.0.3`.
+- `flake.nix` y documentación para correr el sitio en NixOS.
+- Layout sin uso `_layouts/25425default.html` eliminado. Tipografía Geist servida desde [Bunny Fonts](https://fonts.bunny.net/family/geist) (`_includes/head.html` y `assets/css/custom.css`), sin Google Fonts; si Bunny falla se usan las fuentes del sistema.
